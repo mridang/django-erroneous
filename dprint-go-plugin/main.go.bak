@@ -1,0 +1,116 @@
+package main
+
+import (
+	// gofmt "go/format" // REMOVED - This was the problematic dependency
+)
+
+// main is required for the 'wasm' target, but it is not used in a plugin.
+func main() {}
+
+// #region State & Memory Management
+
+const BUFFER_SIZE = 1024 * 1024 * 4 // 4MB
+var sharedBuffer = make([]byte, BUFFER_SIZE)
+var resultBuffer []byte
+var activeDataSize uint32
+
+//export get_shared_bytes_ptr
+func get_shared_bytes_ptr() *byte {
+	return &sharedBuffer[0]
+}
+
+//export clear_shared_bytes
+func clear_shared_bytes(size uint32) *byte {
+	activeDataSize = size
+	return &sharedBuffer[0]
+}
+
+func writeToResultBuffer(data []byte) uint32 {
+	resultBuffer = data
+	return uint32(len(resultBuffer))
+}
+
+func copyResultToSharedBuffer() uint32 {
+	bytesCopied := copy(sharedBuffer, resultBuffer)
+	return uint32(bytesCopied)
+}
+
+// #endregion
+
+// #region Plugin Metadata
+
+//export dprint_plugin_version_4
+func dprint_plugin_version_4() uint32 {
+	return 4
+}
+
+//export get_plugin_info
+func get_plugin_info() uint32 {
+	jsonString := `{"name":"dprint-plugin-go-helloworld","version":"0.1.0","configKey":"go-helloworld","fileExtensions":["go"],"helpUrl":"","configSchemaUrl":""}`
+	return writeToResultBuffer([]byte(jsonString))
+}
+
+const licenseText = `MIT License...` // Truncated for brevity
+
+//export get_license_text
+func get_license_text() uint32 {
+	return writeToResultBuffer([]byte(licenseText))
+}
+
+// #endregion
+
+// #region Configuration (No-ops)
+
+//export register_config
+func register_config(config_id uint32) {}
+
+//export release_config
+func release_config(config_id uint32) {}
+
+//export get_config_diagnostics
+func get_config_diagnostics(config_id uint32) uint32 {
+	return writeToResultBuffer([]byte("[]"))
+}
+
+//export get_resolved_config
+func get_resolved_config(config_id uint32) uint32 {
+	return writeToResultBuffer([]byte("{}"))
+}
+
+//export set_override_config
+func set_override_config() {}
+
+//export set_file_path
+func set_file_path() {}
+
+// #endregion
+
+// #region Formatting
+
+//export format
+func format(config_id uint32) uint32 {
+	src := sharedBuffer[:activeDataSize]
+
+	// This is our new, simple logic with no heavy dependencies.
+	// It prepends "hello world\n" to the source text.
+	hello := []byte("hello world\n")
+	newContent := append(hello, src...)
+
+	// This will always be a change, so we don't need to check for equality.
+	writeToResultBuffer(newContent)
+	return 1 // Change
+}
+
+//export get_formatted_text
+func get_formatted_text() uint32 {
+	return copyResultToSharedBuffer()
+}
+
+//export get_error_text
+func get_error_text() uint32 {
+	return copyResultToSharedBuffer()
+}
+
+// #endregion
+
+

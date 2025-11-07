@@ -1,0 +1,7 @@
+{
+  "go-noop": {},
+  "includes": ["**/*.go"],
+  "plugins": [
+    "./dprint-fixed.wasm"
+  ]
+}
