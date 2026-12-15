@@ -1,0 +1,71 @@
+name: Generate Docs
+
+on:
+  push:
+    branches: [spike/base-api]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate Docs
+        run: |
+          pip install mkdocs mkdocstrings-python
+          mkdir -p build/site/docs
+          cat > build/site/mkdocs.yml <<'YML'
+          site_name: API
+          docs_dir: docs
+          plugins:
+            - mkdocstrings:
+                handlers:
+                  python:
+                    paths: ["../.."]
+                    options:
+                      show_source: true
+                      show_root_heading: true
+                      show_if_no_docstring: true
+          YML
+          cd build/site
+          printf "# API\n\n" > docs/index.md
+          printf "::: erroneous\n\n" >> docs/index.md
+          printf "::: erroneous.models\n\n" >> docs/index.md
+          printf "::: erroneous.signals\n\n" >> docs/index.md
+          printf "::: erroneous.admin\n\n" >> docs/index.md
+          mkdocs build -f mkdocs.yml -d ../docs
+
+      - name: Archive Docs
+        run: tar -cf "build/docs-${{ github.event.pull_request.head.sha || github.sha }}.tar" -C build/docs .
+
+      - name: Upload Docs
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/docs-${{ github.event.pull_request.head.sha || github.sha }}.tar
+          archive: false
+          if-no-files-found: error
+
+  breaking-changes:
+    needs: generate-docs
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+
+    steps:
+      - name: Check for breaking changes
+        uses: mridang/action-breaking-changes@v1
+        with:
+          language: python
