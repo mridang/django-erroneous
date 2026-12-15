@@ -20,19 +20,16 @@ class Error(models.Model):
     when = models.DateTimeField(
         null=False, auto_now_add=True, db_index=True,
     )
-    html = models.TextField(
-        null=True, blank=True,
-    )
     modified = models.DateTimeField(auto_now=True)
 
     class Meta:
         """
         Meta information for the model.
         """
-        verbose_name = _('Error')
+        verbose_name = _('Failure')
         verbose_name_plural = _('Errors')
 
-    def __unicode__(self):
+    def __str__(self, short):
         """
         String representation of the object.
         """

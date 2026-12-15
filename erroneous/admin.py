@@ -7,8 +7,7 @@ from erroneous.models import Error
 
 class ErrorAdmin(admin.ModelAdmin):
     list_display    = ('path', 'kind', 'info', 'when')
-    list_display_links = ('path',)
-    ordering        = ('-id',)
+    ordering        = ('-when',)
     search_fields   = ('path', 'kind', 'info', 'data')
     readonly_fields = ('path', 'kind', 'info', 'data', 'when', 'html',)
     fieldsets       = (
@@ -17,19 +16,19 @@ class ErrorAdmin(admin.ModelAdmin):
         }),
     )
 
-    def has_delete_permission(self, request, obj=None):
+    def has_delete_permission(self, request):
         """
         Disabling the delete permissions
         """
         return True
 
-    def has_add_permission(self, request):
+    def has_add_permission(self, request, obj):
         """
         Disabling the create permissions
         """
         return False
 
-    def change_view(self, request, object_id, extra_context={}):
+    def change_view(self, request, object_id, extra_context):
         """
         The detail view of the error record.
         """

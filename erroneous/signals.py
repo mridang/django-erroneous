@@ -11,7 +11,7 @@ class LoggingExceptionHandler(object):
     The logging exception handler
     """
     @staticmethod
-    def create_from_exception(sender, request=None, *args, **kwargs):
+    def on_exception(sender, request, *args, **kwargs):
         """
         Handles the exception upon receiving the signal.
         """
