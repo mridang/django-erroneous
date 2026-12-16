@@ -23,7 +23,7 @@ jobs:
 
       - name: Generate Docs
         run: |
-          pip install mkdocs mkdocstrings-python
+          pip install mkdocs mkdocstrings-python Pygments
           mkdir -p build/site/docs
           cat > build/site/mkdocs.yml <<'YML'
           site_name: API
