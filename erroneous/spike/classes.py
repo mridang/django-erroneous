@@ -14,11 +14,11 @@ class RemovedClass:
     """Removed in the removals PR."""
 
 
-class ChildBase(Base):
+class ChildBase(OtherBase):
     """The base class changes."""
 
 
-class ChildMulti(Base, OtherBase):
+class ChildMulti(Base):
     """A base class is dropped."""
 
 
@@ -26,6 +26,7 @@ class ChildAdd(Base):
     """A base class is added."""
 
 
+@final
 class ToFinal:
     """Becomes final."""
 
@@ -46,7 +47,7 @@ class Holder:
     """Class attribute that is removed."""
     class_type: int = 1
     """Class attribute whose annotation changes."""
-    class_value: int = 1
+    class_value: int = 2
     """Class attribute whose value changes."""
     class_added_later: int = 1
     """Stays."""

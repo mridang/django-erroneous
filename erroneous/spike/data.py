@@ -12,9 +12,9 @@ class Point:
     y: int = 0
     removed_field: int = 0
     type_field: int = 0
-    default_field: int = 0
-    order_a: int = 0
+    default_field: int = 1
     order_b: int = 0
+    order_a: int = 0
 
 
 @dataclass
@@ -24,7 +24,7 @@ class Extra:
     x: int
 
 
-@dataclass
+@dataclass(frozen=True)
 class Mutable:
     """Becomes frozen."""
 
@@ -43,6 +43,7 @@ class RemovedData:
     """Removed in the removals PR."""
 
     x: int
+    required_new: int
 
 
 class Color(enum.Enum):
@@ -51,19 +52,19 @@ class Color(enum.Enum):
     RED = 1
     GREEN = 2
     BLUE = 3
-    CYAN = 4
+    CYAN = 40
     MAGENTA = 5
     YELLOW = 6
 
 
-class Level(enum.IntEnum):
+class Level(enum.Enum):
     """An enum whose base changes."""
 
     LOW = 1
     HIGH = 2
 
 
-class Mode(str, enum.Enum):
+class Mode(enum.Enum):
     """An enum that loses a mixin."""
 
     FAST = "fast"
@@ -82,7 +83,7 @@ class RemovedEnum(enum.Enum):
     A = 1
 
 
-MAX_RETRIES = 3
+MAX_RETRIES = 4
 """Constant whose value changes."""
 
 REMOVED_CONST = 1
@@ -91,10 +92,10 @@ REMOVED_CONST = 1
 NAME: str = "erroneous"
 """Constant whose annotation changes."""
 
-TIMEOUT: Final = 1.5
+TIMEOUT: Final = 2.5
 """Final constant whose value changes."""
 
-LIMITS = (1, 2, 3)
+LIMITS = (1, 2, 4)
 """Constant tuple that changes."""
 
 STAYS = 1
