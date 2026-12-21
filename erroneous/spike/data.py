@@ -31,7 +31,7 @@ class Mutable:
     x: int
 
 
-@dataclass(frozen=True)
+@dataclass
 class Frozen:
     """Stops being frozen."""
 
@@ -100,5 +100,8 @@ LIMITS = (1, 2, 3)
 STAYS = 1
 """Constant that stays."""
 
-_PRIVATE_CONST = 1
+BRAND_NEW = 2
+"""New constant."""
+
+_PRIVATE_CONST = 2
 """Private constant that changes."""
