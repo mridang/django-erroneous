@@ -73,37 +73,36 @@ def p_kwargs_removed(a: int, **kwargs: int) -> int:
     return a
 
 
-def r_type(a: int) -> int:
+def r_type(a: int) -> str:
     """The return annotation changes."""
     return a
 
 
-def r_dropped(a: int) -> int:
+def r_dropped(a: int):
     """The return annotation is dropped."""
     return a
 
 
-def r_optional(a: int) -> int:
+def r_optional(a: int) -> Optional[int]:
     """The return annotation becomes Optional."""
     return a
 
 
-def sync_to_async(a: int) -> int:
+async def sync_to_async(a: int) -> int:
     """A function becomes async."""
     return a
 
 
-async def async_to_sync(a: int) -> int:
+def async_to_sync(a: int) -> int:
     """An async function becomes sync."""
     return a
 
 
-def to_generator(a: int) -> list:
+def to_generator(a: int) -> Iterator[int]:
     """A function becomes a generator."""
-    return [a]
+    yield a
 
 
-@functools.lru_cache(maxsize=None)
 def decorator_removed(a: int) -> int:
     """A decorator is removed."""
     return a

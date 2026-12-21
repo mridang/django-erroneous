@@ -44,7 +44,7 @@ class Holder:
 
     class_removed: int = 1
     """Class attribute that is removed."""
-    class_type: int = 1
+    class_type: str = 1
     """Class attribute whose annotation changes."""
     class_value: int = 1
     """Class attribute whose value changes."""
@@ -54,7 +54,7 @@ class Holder:
     def __init__(self) -> None:
         self.inst_removed: int = 0
         """Instance attribute that is removed."""
-        self.inst_type: int = 0
+        self.inst_type: str = 0
         """Instance attribute whose annotation changes."""
         self.inst_kept: int = 0
         """Stays."""
@@ -65,7 +65,7 @@ class Holder:
         return 1
 
     @property
-    def prop_type(self) -> int:
+    def prop_type(self) -> str:
         """Property whose type changes."""
         return 1
 
@@ -121,7 +121,7 @@ class Holder:
         """Method whose parameter type changes."""
         return a
 
-    def m_return(self, a: int) -> int:
+    def m_return(self, a: int) -> str:
         """Method whose return type changes."""
         return a
 
@@ -137,7 +137,7 @@ class Holder:
         """Method that becomes a property."""
         return 1
 
-    def m_to_async(self, a: int) -> int:
+    async def m_to_async(self, a: int) -> int:
         """Method that becomes async."""
         return a
 

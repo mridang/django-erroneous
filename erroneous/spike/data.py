@@ -11,7 +11,7 @@ class Point:
     x: int
     y: int = 0
     removed_field: int = 0
-    type_field: int = 0
+    type_field: str = 0
     default_field: int = 0
     order_a: int = 0
     order_b: int = 0
@@ -88,7 +88,7 @@ MAX_RETRIES = 3
 REMOVED_CONST = 1
 """Constant that is removed."""
 
-NAME: str = "erroneous"
+NAME: int = "erroneous"
 """Constant whose annotation changes."""
 
 TIMEOUT: Final = 1.5
