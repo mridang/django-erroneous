@@ -10,10 +10,6 @@ class OtherBase:
     """Another base class."""
 
 
-class RemovedClass:
-    """Removed in the removals PR."""
-
-
 class ChildBase(Base):
     """The base class changes."""
 
@@ -42,8 +38,6 @@ class _PrivateClass:
 class Holder:
     """Members of every kind."""
 
-    class_removed: int = 1
-    """Class attribute that is removed."""
     class_type: int = 1
     """Class attribute whose annotation changes."""
     class_value: int = 1
@@ -52,17 +46,10 @@ class Holder:
     """Stays."""
 
     def __init__(self) -> None:
-        self.inst_removed: int = 0
-        """Instance attribute that is removed."""
         self.inst_type: int = 0
         """Instance attribute whose annotation changes."""
         self.inst_kept: int = 0
         """Stays."""
-
-    @property
-    def prop_removed(self) -> int:
-        """Property that is removed."""
-        return 1
 
     @property
     def prop_type(self) -> int:
@@ -84,11 +71,6 @@ class Holder:
         return 1
 
     @classmethod
-    def cm_removed(cls, a: int) -> int:
-        """Classmethod that is removed."""
-        return a
-
-    @classmethod
     def cm_to_static(cls, a: int) -> int:
         """Classmethod that becomes static."""
         return a
@@ -99,11 +81,6 @@ class Holder:
         return a
 
     @staticmethod
-    def sm_removed(a: int) -> int:
-        """Staticmethod that is removed."""
-        return a
-
-    @staticmethod
     def sm_to_instance(a: int) -> int:
         """Staticmethod that becomes an instance method."""
         return a
@@ -111,10 +88,6 @@ class Holder:
     @staticmethod
     def sm_to_class(a: int) -> int:
         """Staticmethod that becomes a classmethod."""
-        return a
-
-    def m_removed(self, a: int) -> int:
-        """Method that is removed."""
         return a
 
     def m_param(self, a: int) -> int:
@@ -140,13 +113,6 @@ class Holder:
     def m_to_async(self, a: int) -> int:
         """Method that becomes async."""
         return a
-
-    async def am_removed(self, a: int) -> int:
-        """Async method that is removed."""
-        return a
-
-    class Inner:
-        """Nested class that is removed."""
 
     class InnerKept:
         """Nested class that stays."""

@@ -3,16 +3,6 @@ import functools
 from typing import Iterator, Optional
 
 
-def removed_fn(a: int) -> int:
-    """Removed in the removals PR."""
-    return a
-
-
-async def removed_async(a: int) -> int:
-    """Removed in the removals PR."""
-    return a
-
-
 def p_type(a: int) -> int:
     """Parameter type changes."""
     return a
