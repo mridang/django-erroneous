@@ -15,10 +15,14 @@ import pdoc.__main__
 
 import pathlib
 
-mods = sorted(
-    "erroneous.spike." + f.stem
-    for f in pathlib.Path("erroneous/spike").glob("*.py")
-    if not f.stem.startswith("_")
-)
+mods = set()
+for f in pathlib.Path("erroneous/spike").rglob("*.py"):
+    parts = list(f.with_suffix("").parts)
+    if parts[-1] == "__init__":
+        parts.pop()
+    if any(p.startswith("_") for p in parts[2:]) or len(parts) < 3:
+        continue
+    mods.add(".".join(parts))
+mods = sorted(mods)
 sys.argv = ["pdoc", "-o", "build/docs", "erroneous.spike", *mods, "erroneous.models", "erroneous.signals"]
 pdoc.__main__.cli()
