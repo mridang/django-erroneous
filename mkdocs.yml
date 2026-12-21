@@ -1,5 +1,5 @@
 site_name: django-erroneous
-docs_dir: docs
+docs_dir: mkdocs_src
 site_dir: build/mkdocs
 plugins:
   - mkdocstrings:

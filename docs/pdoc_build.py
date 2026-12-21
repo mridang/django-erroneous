@@ -13,5 +13,5 @@ django.setup()
 
 import pdoc.__main__
 
-sys.argv = ["pdoc", "-o", "build/docs", "erroneous.spike", "erroneous.models", "erroneous.signals"]
+sys.argv = ["pdoc", "-o", "build/docs", "erroneous.spike", "erroneous.spike.functions", "erroneous.spike.classes", "erroneous.spike.data", "erroneous.spike.moved", "erroneous.spike.gone_module", "erroneous.models", "erroneous.signals"]
 pdoc.__main__.cli()
