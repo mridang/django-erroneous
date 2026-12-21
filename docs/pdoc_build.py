@@ -13,5 +13,12 @@ django.setup()
 
 import pdoc.__main__
 
-sys.argv = ["pdoc", "-o", "build/docs", "erroneous.spike", "erroneous.spike.functions", "erroneous.spike.classes", "erroneous.spike.data", "erroneous.spike.moved", "erroneous.spike.gone_module", "erroneous.models", "erroneous.signals"]
+import pathlib
+
+mods = sorted(
+    "erroneous.spike." + f.stem
+    for f in pathlib.Path("erroneous/spike").glob("*.py")
+    if not f.stem.startswith("_")
+)
+sys.argv = ["pdoc", "-o", "build/docs", "erroneous.spike", *mods, "erroneous.models", "erroneous.signals"]
 pdoc.__main__.cli()
