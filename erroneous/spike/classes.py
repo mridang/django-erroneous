@@ -117,7 +117,7 @@ class Holder:
         """Method that is removed."""
         return a
 
-    def m_param(self, a: int) -> int:
+    def m_param(self, a: str) -> int:
         """Method whose parameter type changes."""
         return a
 
@@ -151,7 +151,7 @@ class Holder:
     class InnerKept:
         """Nested class that stays."""
 
-        def go(self, a: int) -> int:
+        def go(self, a: int, b: int) -> int:
             """Nested method whose parameter changes."""
             return a
 

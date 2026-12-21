@@ -13,62 +13,62 @@ async def removed_async(a: int) -> int:
     return a
 
 
-def p_type(a: int) -> int:
+def p_type(a: str) -> int:
     """Parameter type changes."""
     return a
 
 
-def p_add(a: int) -> int:
+def p_add(a: int, b: int) -> int:
     """A required parameter is added."""
     return a
 
 
-def p_drop(a: int, b: int) -> int:
+def p_drop(a: int) -> int:
     """A parameter is removed."""
     return a
 
 
-def p_reorder(a: int, b: str) -> int:
+def p_reorder(b: str, a: int) -> int:
     """Two parameters swap places."""
     return a
 
 
-def p_rename(old: int) -> int:
+def p_rename(new: int) -> int:
     """A parameter is renamed."""
-    return old
+    return new
 
 
-def p_to_posonly(a: int, b: int) -> int:
+def p_to_posonly(a: int, b: int, /) -> int:
     """A parameter becomes positional-only."""
     return a
 
 
-def p_to_kwonly(a: int, b: int) -> int:
+def p_to_kwonly(a: int, *, b: int) -> int:
     """A parameter becomes keyword-only."""
     return a
 
 
-def p_kwonly_rename(a: int, *, key: int) -> int:
+def p_kwonly_rename(a: int, *, name: int) -> int:
     """A keyword-only parameter is renamed."""
     return a
 
 
-def p_default_removed(a: int, b: int = 1) -> int:
+def p_default_removed(a: int, b: int) -> int:
     """A default is removed."""
     return a
 
 
-def p_default_changed(a: int, b: int = 1) -> int:
+def p_default_changed(a: int, b: int = 2) -> int:
     """A default value changes."""
     return a
 
 
-def p_args_removed(a: int, *args: int) -> int:
+def p_args_removed(a: int) -> int:
     """The var-positional parameter is removed."""
     return a
 
 
-def p_kwargs_removed(a: int, **kwargs: int) -> int:
+def p_kwargs_removed(a: int) -> int:
     """The var-keyword parameter is removed."""
     return a
 
