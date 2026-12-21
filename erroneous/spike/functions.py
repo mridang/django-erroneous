@@ -8,17 +8,12 @@ def removed_fn(a: int) -> int:
     return a
 
 
-async def removed_async(a: int) -> int:
-    """Removed in the removals PR."""
-    return a
-
-
-def p_type(a: int) -> int:
+def p_type(a: str) -> int:
     """Parameter type changes."""
     return a
 
 
-def p_add(a: int) -> int:
+def p_add(a: int, b: int) -> int:
     """A required parameter is added."""
     return a
 
@@ -73,7 +68,7 @@ def p_kwargs_removed(a: int, **kwargs: int) -> int:
     return a
 
 
-def r_type(a: int) -> int:
+def r_type(a: int) -> str:
     """The return annotation changes."""
     return a
 
@@ -88,7 +83,7 @@ def r_optional(a: int) -> int:
     return a
 
 
-def sync_to_async(a: int) -> int:
+async def sync_to_async(a: int) -> int:
     """A function becomes async."""
     return a
 
@@ -124,7 +119,7 @@ def p_kwonly_free(a: int, *, b: int) -> int:
     return a
 
 
-def p_add_optional(a: int) -> int:
+def p_add_optional(a: int, b: int = 0) -> int:
     """An optional parameter is added."""
     return a
 
@@ -154,12 +149,17 @@ def p_default_added(a: int, b: int) -> int:
     return a
 
 
-def doc_only(a: int) -> int:
-    """Old docstring."""
+def brand_new(a: int) -> int:
+    """New function."""
     return a
 
 
-def _private_fn(a: int) -> int:
+def doc_only(a: int) -> int:
+    """New docstring."""
+    return a
+
+
+def _private_fn(a: int, b: int) -> int:
     """Private function whose signature changes."""
     return a
 

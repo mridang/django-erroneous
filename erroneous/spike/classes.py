@@ -10,11 +10,7 @@ class OtherBase:
     """Another base class."""
 
 
-class RemovedClass:
-    """Removed in the removals PR."""
-
-
-class ChildBase(Base):
+class ChildBase(OtherBase):
     """The base class changes."""
 
 
@@ -88,8 +84,8 @@ class Holder:
         """Classmethod that is removed."""
         return a
 
-    @classmethod
-    def cm_to_static(cls, a: int) -> int:
+    @staticmethod
+    def cm_to_static(a: int) -> int:
         """Classmethod that becomes static."""
         return a
 
@@ -113,7 +109,7 @@ class Holder:
         """Staticmethod that becomes a classmethod."""
         return a
 
-    def m_removed(self, a: int) -> int:
+    def m_removed(self, a: int, b: int) -> int:
         """Method that is removed."""
         return a
 

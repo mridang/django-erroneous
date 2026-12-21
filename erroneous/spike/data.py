@@ -24,7 +24,7 @@ class Extra:
     x: int
 
 
-@dataclass
+@dataclass(frozen=True)
 class Mutable:
     """Becomes frozen."""
 
@@ -50,7 +50,6 @@ class Color(enum.Enum):
 
     RED = 1
     GREEN = 2
-    BLUE = 3
     CYAN = 4
     MAGENTA = 5
     YELLOW = 6
@@ -82,7 +81,7 @@ class RemovedEnum(enum.Enum):
     A = 1
 
 
-MAX_RETRIES = 3
+MAX_RETRIES = 4
 """Constant whose value changes."""
 
 REMOVED_CONST = 1
