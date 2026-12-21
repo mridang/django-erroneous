@@ -1,0 +1,47 @@
+name: Docs mkdocstrings
+
+on:
+  push:
+    branches:
+      - master
+      - spike/base-api
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Generate the API docs
+        run: |
+          pip install mkdocs mkdocstrings-python pygments
+          mkdocs build
+
+      - name: Upload the docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-${{ github.event.pull_request.head.sha || github.sha }}
+          path: build/mkdocs
+
+  breaking-changes:
+    needs: generate-docs
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - name: Find breaking changes
+        uses: mridang/action-breaking-changes@v1
+        with:
+          language: python
+          workflow: docs-mkdocs.yml

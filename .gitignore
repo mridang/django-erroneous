@@ -77,3 +77,4 @@ nosetests.xml
 /.cursorrules
 /.clinerules
 /.windsurfrules
+/build/
