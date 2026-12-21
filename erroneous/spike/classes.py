@@ -162,9 +162,6 @@ class Holder:
     def _private_gone(self) -> None:
         """Private method that is removed."""
 
-    def __dunder_gone__(self) -> None:
-        """Dunder method that is removed."""
-
     def __repr__(self) -> str:
         """Dunder method that stays."""
         return "Holder"

@@ -76,12 +76,6 @@ class Grow(enum.Enum):
     ONE = 1
 
 
-class RemovedEnum(enum.Enum):
-    """Removed in the removals PR."""
-
-    A = 1
-
-
 MAX_RETRIES = 3
 """Constant whose value changes."""
 
