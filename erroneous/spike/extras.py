@@ -5,50 +5,50 @@ from typing import Dict, Generic, List, NamedTuple, Optional, Protocol, TypedDic
 T = TypeVar("T")
 U = TypeVar("U")
 
-Alias = Dict[str, int]
+Alias = Dict[str, str]
 """Type alias whose target changes."""
 
 
 class Ctor:
     """Constructor changes."""
 
-    def __init__(self, a: int, b: int = 0) -> None:
+    def __init__(self, a: int, b: int, c: int) -> None:
         self.a = a
 
 
 class CtorGone:
     """Loses its constructor parameters."""
 
-    def __init__(self, a: int) -> None:
-        self.a = a
+    def __init__(self) -> None:
+        self.a = 1
 
 
 class Callme:
     """Callable object."""
 
-    def __call__(self, a: int) -> int:
+    def __call__(self, a: str) -> int:
         return a
 
 
-def f_to_class(a: int) -> int:
+class f_to_class:
     """Becomes a class."""
-    return a
 
 
-class c_to_func:
+def c_to_func(a: int) -> int:
     """Becomes a function."""
+    return a
 
 
 class AttrToProp:
     """Attribute that becomes a property."""
 
-    value: int = 1
-    """Becomes a property."""
-
     @property
-    def prop(self) -> int:
-        """Becomes a plain attribute."""
+    def value(self) -> int:
+        """Becomes a property."""
         return 1
+
+    prop: int = 1
+    """Becomes a plain attribute."""
 
 
 class Shape(abc.ABC):
@@ -58,12 +58,13 @@ class Shape(abc.ABC):
     def area(self) -> int:
         """Abstract method that becomes concrete."""
 
+    @abc.abstractmethod
     def helper(self) -> int:
         """Concrete method that becomes abstract."""
         return 1
 
 
-class Box(Generic[T]):
+class Box(Generic[T, U]):
     """Generic class that gains a type parameter."""
 
 
@@ -71,7 +72,6 @@ class Pair(NamedTuple):
     """Named tuple whose fields change."""
 
     a: int
-    b: int
     c: int = 0
 
 
@@ -79,7 +79,6 @@ class Opts(TypedDict):
     """Typed dict whose keys change."""
 
     one: int
-    two: int
 
 
 class Greeter(Protocol):
@@ -88,8 +87,11 @@ class Greeter(Protocol):
     def greet(self) -> str:
         """Greets."""
 
+    def leave(self) -> str:
+        """Leaves."""
 
-class Err(ValueError):
+
+class Err(Exception):
     """Exception whose base changes."""
 
 
@@ -101,8 +103,6 @@ class Slotted:
 
 @overload
 def ov(a: int) -> int: ...
-@overload
-def ov(a: str) -> str: ...
 def ov(a):
     """Overloaded function that loses an overload."""
     return a
