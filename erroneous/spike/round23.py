@@ -206,7 +206,7 @@ class GainsNtField(typing.NamedTuple):
 
 
 
-BR_BOUND = TypeVar("BR_BOUND", bound=float)
+BR_BOUND = TypeVar("BR_BOUND", bound=int)
 """A type variable whose bound is narrowed."""
 
 
@@ -216,22 +216,22 @@ def narrow_bound(x: BR_BOUND) -> BR_BOUND:
 
 
 
-def kwonly_rename(*, size: int) -> int:
+def kwonly_rename(*, length: int) -> int:
     """A keyword-only parameter is renamed."""
-    return size
+    return length
 
 
 
 class MoveDownBase:
     """A base class that loses a method to its child."""
 
-    def moved(self) -> int:
-        """Moved down."""
-        return 1
-
 
 class MoveDownChild(MoveDownBase):
     """A child class that gains the method."""
+
+    def moved(self) -> int:
+        """Moved down."""
+        return 1
 
 
 
@@ -243,7 +243,7 @@ class LostMixin:
         return 1
 
 
-class LosesMixin(LostMixin):
+class LosesMixin:
     """A class that stops using a mixin."""
 
     def stays(self) -> int:
@@ -252,7 +252,7 @@ class LosesMixin(LostMixin):
 
 
 
-RETYPED23: int = 1
+RETYPED23: str = "1"
 """A constant whose type changes."""
 
 
@@ -260,14 +260,14 @@ RETYPED23: int = 1
 class ValueChanges(enum.Enum):
     """An enum whose member value changes."""
 
-    A = 1
+    A = 2
 
 
 
 class InitKwonly:
     """A class whose constructor parameter becomes keyword-only."""
 
-    def __init__(self, a: int, b: int) -> None:
+    def __init__(self, a: int, *, b: int) -> None:
         self.a = a
         self.b = b
 
