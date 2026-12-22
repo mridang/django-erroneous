@@ -30,13 +30,8 @@ class ToFinal:
     """Becomes final."""
 
 
-@final
 class FromFinal:
     """Stops being final."""
-
-
-class _PrivateClass:
-    """Private class that is removed."""
 
 
 class Holder:
@@ -155,12 +150,9 @@ class Holder:
             """Nested method whose parameter changes."""
             return a
 
-    def _private_method(self, a: int) -> int:
+    def _private_method(self, a: str) -> int:
         """Private method whose signature changes."""
         return a
-
-    def _private_gone(self) -> None:
-        """Private method that is removed."""
 
     def __dunder_gone__(self) -> None:
         """Dunder method that is removed."""
