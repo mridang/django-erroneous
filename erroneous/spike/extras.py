@@ -80,6 +80,7 @@ class Opts(TypedDict):
 
     one: int
     two: int
+    three: int
 
 
 class Greeter(Protocol):
@@ -96,7 +97,7 @@ class Err(ValueError):
 class Slotted:
     """Slots change."""
 
-    __slots__ = ("a", "b")
+    __slots__ = ("a",)
 
 
 @overload
@@ -108,7 +109,7 @@ def ov(a):
     return a
 
 
-def d_mutable(a: List[int] = []) -> int:
+def d_mutable(a: Optional[List[int]] = None) -> int:
     """Mutable default becomes None."""
     return 1
 
@@ -118,7 +119,7 @@ def ret_union(a: int) -> Union[int, str]:
     return a
 
 
-def ret_narrow(a: int) -> int:
+def ret_narrow(a: int) -> Union[int, str]:
     """Return type widened."""
     return a
 
@@ -128,12 +129,12 @@ def arg_union(a: int) -> int:
     return a
 
 
-def kw_required(a: int, *, b: int = 1) -> int:
+def kw_required(a: int, *, b: int) -> int:
     """Keyword-only gets required."""
     return a
 
 
-def name_swap(a: int, b: int = 1) -> int:
+def name_swap(a: int = 1, b: int = 1) -> int:
     """Default moves between parameters."""
     return a
 
@@ -149,6 +150,6 @@ class Parent:
 class Child(Parent):
     """Child whose override changes."""
 
-    def run(self, a: int) -> int:
+    def run(self, a: int, b: int) -> int:
         """Override."""
         return a
