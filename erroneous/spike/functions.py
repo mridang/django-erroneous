@@ -155,14 +155,12 @@ def p_default_added(a: int, b: int) -> int:
 
 
 def doc_only(a: int) -> int:
-    """Old docstring."""
+    """Reworded docstring."""
     return a
 
 
-def _private_fn(a: int) -> int:
+def _private_fn(a: int, b: int) -> int:
     """Private function whose signature changes."""
     return a
 
 
-def _private_removed() -> None:
-    """Private function that is removed."""

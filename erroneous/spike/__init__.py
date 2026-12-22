@@ -7,6 +7,7 @@ __all__ = [
     "Color",
     "Holder",
     "Point",
+    "p_drop",
     "RemovedClass",
     "p_type",
     "removed_fn",
