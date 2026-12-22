@@ -6,13 +6,14 @@ T = TypeVar("T")
 U = TypeVar("U")
 
 Alias = Dict[str, int]
+Alias2 = List[int]
 """Type alias whose target changes."""
 
 
 class Ctor:
     """Constructor changes."""
 
-    def __init__(self, a: int, b: int = 0) -> None:
+    def __init__(self, a: int, b: int = 0, c: int = 0) -> None:
         self.a = a
 
 
@@ -26,7 +27,7 @@ class CtorGone:
 class Callme:
     """Callable object."""
 
-    def __call__(self, a: int) -> int:
+    def __call__(self, a: int, b: int = 0) -> int:
         return a
 
 
@@ -54,9 +55,9 @@ class AttrToProp:
 class Shape(abc.ABC):
     """Abstract class."""
 
-    @abc.abstractmethod
     def area(self) -> int:
         """Abstract method that becomes concrete."""
+        return 1
 
     def helper(self) -> int:
         """Concrete method that becomes abstract."""
@@ -73,6 +74,7 @@ class Pair(NamedTuple):
     a: int
     b: int
     c: int = 0
+    d: int = 0
 
 
 class Opts(TypedDict):
@@ -93,6 +95,10 @@ class Err(ValueError):
     """Exception whose base changes."""
 
 
+class NewErr(Err):
+    """New exception."""
+
+
 class Slotted:
     """Slots change."""
 
@@ -103,6 +109,8 @@ class Slotted:
 def ov(a: int) -> int: ...
 @overload
 def ov(a: str) -> str: ...
+@overload
+def ov(a: bytes) -> bytes: ...
 def ov(a):
     """Overloaded function that loses an overload."""
     return a
@@ -113,7 +121,7 @@ def d_mutable(a: List[int] = []) -> int:
     return 1
 
 
-def ret_union(a: int) -> Union[int, str]:
+def ret_union(a: int) -> int:
     """Return type narrowed."""
     return a
 
@@ -123,7 +131,7 @@ def ret_narrow(a: int) -> int:
     return a
 
 
-def arg_union(a: int) -> int:
+def arg_union(a: Union[int, str]) -> int:
     """Parameter type widened (compatible) or narrowed."""
     return a
 
@@ -144,6 +152,10 @@ class Parent:
     def run(self, a: int) -> int:
         """Overridden in the child."""
         return a
+
+    def extra(self) -> int:
+        """New method."""
+        return 1
 
 
 class Child(Parent):
