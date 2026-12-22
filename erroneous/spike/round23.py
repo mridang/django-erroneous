@@ -11,7 +11,7 @@ IntAlias = int
 
 
 
-NB_BOUND = TypeVar("NB_BOUND", bound=int)
+NB_BOUND = TypeVar("NB_BOUND", bound=float)
 """A type variable whose bound is loosened."""
 
 
@@ -21,13 +21,13 @@ def loosen_bound(x: NB_BOUND) -> NB_BOUND:
 
 
 
-def posonly_rename(a: int, /) -> int:
+def posonly_rename(value: int, /) -> int:
     """A positional-only parameter is renamed."""
-    return a
+    return value
 
 
 
-def kwonly_reorder(*, a: int = 1, b: int = 2) -> int:
+def kwonly_reorder(*, b: int = 2, a: int = 1) -> int:
     """Keyword-only parameters are reordered."""
     return a + b
 
@@ -40,6 +40,11 @@ class GainsClassmethod:
         """Stays."""
         return 1
 
+    @classmethod
+    def build(cls) -> "GainsClassmethod":
+        """Gained."""
+        return cls()
+
 
 
 @dataclasses.dataclass
@@ -47,6 +52,7 @@ class GainsField:
     """A dataclass that gains a field with a default."""
 
     x: int
+    y: int = 0
 
 
 
@@ -54,19 +60,20 @@ class GainsMember(enum.IntEnum):
     """An integer enum that gains a member."""
 
     A = 1
+    B = 2
 
 
 
 class MoveUpBase:
     """A base class that gains a method."""
 
-
-class MoveUpChild(MoveUpBase):
-    """A child class that loses a method to its base."""
-
     def moved(self) -> int:
         """Moved up."""
         return 1
+
+
+class MoveUpChild(MoveUpBase):
+    """A child class that loses a method to its base."""
 
 
 
@@ -74,7 +81,7 @@ class EmptyMixin:
     """An empty mixin."""
 
 
-class GainsMixin:
+class GainsMixin(EmptyMixin):
     """A class that gains an empty mixin base."""
 
     def stays(self) -> int:
@@ -83,20 +90,24 @@ class GainsMixin:
 
 
 
-LIMIT23 = 5
+LIMIT23: Final = 5
 """A constant that gains Final."""
 
 
 
-def uses_alias(x: int) -> int:
+def uses_alias(x: IntAlias) -> int:
     """A parameter annotation moves to an alias."""
     return x
 
 
 
-def old_name(a: int) -> int:
+def new_name(a: int) -> int:
     """A function renamed with the old name kept."""
     return a
+
+
+old_name = new_name
+"""Alias of the new name."""
 
 
 
