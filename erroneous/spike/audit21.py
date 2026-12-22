@@ -162,62 +162,57 @@ def c25_keyword_default_none(a: Optional[int] = None) -> int:
 # ---- incompatible changes -----------------------------------------------
 
 
-def x01_remove_param(a: int, b: int) -> int:
+def x01_remove_param(a: int) -> int:
     """Loses a parameter."""
     return a
 
 
-def x02_rename_param(alpha: int) -> int:
+def x02_rename_param(beta: int) -> int:
     """Renames a parameter."""
-    return alpha
+    return beta
 
 
-def x03_required_added(a: int) -> int:
+def x03_required_added(a: int, extra: int) -> int:
     """Gains a required positional parameter."""
     return a
 
 
-def x04_return_to_none(a: int) -> int:
+def x04_return_to_none(a: int) -> None:
     """Return becomes None."""
     return a
 
 
-def x05_param_narrow_float(a: float) -> float:
+def x05_param_narrow_float(a: int) -> float:
     """Parameter narrowed from float to int."""
     return a
 
 
-def x06_param_type_list(a: List[int]) -> int:
+def x06_param_type_list(a: Dict[str, int]) -> int:
     """Parameter type changes from list to dict."""
     return 1
 
 
-def x07_removed_fn() -> int:
-    """Removed."""
-    return 1
-
-
-def x08_default_removed(a: int = 1) -> int:
+def x08_default_removed(a: int) -> int:
     """Default removed."""
     return a
 
 
-def x09_kwargs_removed(a: int, **kwargs: int) -> int:
+def x09_kwargs_removed(a: int) -> int:
     """Loses **kwargs."""
     return a
 
 
-def x10_args_removed(a: int, *args: int) -> int:
+def x10_args_removed(a: int) -> int:
     """Loses *args."""
     return a
 
 
-def x11_posonly_added(a: int, b: int) -> int:
+def x11_posonly_added(a: int, /, b: int) -> int:
     """Gains positional-only marker."""
     return a
 
 
-def x12_kw_only_made(a: int, b: int) -> int:
+def x12_kw_only_made(a: int, *, b: int) -> int:
     """Second parameter becomes keyword-only."""
     return a
 
@@ -225,24 +220,18 @@ def x12_kw_only_made(a: int, b: int) -> int:
 class X13Class:
     """Class that loses methods."""
 
-    def gone(self) -> int:
-        """Removed method."""
-        return 1
-
-    def renamed_old(self) -> int:
+    def renamed_new(self) -> int:
         """Renamed method."""
         return 1
 
-    def sig(self, a: int) -> int:
+    def sig(self, a: str) -> int:
         """Signature changes."""
         return a
 
-    @staticmethod
-    def st(a: int) -> int:
+    def st(self, a: int) -> int:
         """Static becomes instance."""
         return a
 
-    @property
     def prop(self) -> int:
         """Property becomes method."""
         return 1
@@ -252,8 +241,7 @@ class X14Enum(enum.Enum):
     """Enum loses a member and a value changes."""
 
     A = 1
-    B = 2
-    C = 3
+    B = 20
 
 
 class X15Base:
@@ -264,7 +252,7 @@ class X15Base:
         return 1
 
 
-class X16Child(X15Base):
+class X16Child:
     """Child whose base changes."""
 
 
@@ -272,7 +260,6 @@ class X17Data:
     """Dataclass field removed."""
 
     a: int
-    b: int
 
 
 X17Data = dataclass(X17Data)
@@ -285,20 +272,24 @@ class X18Abstract(abc.ABC):
     def one(self) -> int:
         """One."""
 
+    @abc.abstractmethod
+    def two(self) -> int:
+        """New abstract."""
 
-X19_CONST: int = 1
+
+X19_CONST: str = "1"
 """Constant type changes."""
 
-X20_DICT: Dict[str, int] = {"a": 1}
+X20_DICT: Dict[str, str] = {"a": "1"}
 """Dict constant changes."""
 
 
-def x21_union_narrow(a: Union[int, str, bytes]) -> int:
+def x21_union_narrow(a: Union[int, str]) -> int:
     """Union loses a member."""
     return 1
 
 
-def x22_return_widen(a: int) -> int:
+def x22_return_widen(a: int) -> Optional[int]:
     """Return widened to Optional."""
     return a
 
@@ -306,7 +297,7 @@ def x22_return_widen(a: int) -> int:
 class X23Init:
     """Constructor gains a required parameter."""
 
-    def __init__(self, a: int) -> None:
+    def __init__(self, a: int, b: int) -> None:
         self.a = a
 
 
@@ -314,14 +305,6 @@ class X24Cm:
     """Class method loses a parameter."""
 
     @classmethod
-    def build(cls, a: int, b: int) -> int:
+    def build(cls, a: int) -> int:
         """Build."""
         return a
-
-
-class X25Gone:
-    """Whole class removed."""
-
-    def go(self) -> int:
-        """Go."""
-        return 1
