@@ -100,13 +100,13 @@ def old_name(a: int) -> int:
 
 
 
-def _helper_old(a: int) -> int:
+def _helper_new(a: int) -> int:
     return a
 
 
 def public_user(a: int) -> int:
     """Uses a private helper."""
-    return _helper_old(a)
+    return _helper_new(a)
 
 
 
@@ -117,13 +117,9 @@ class PrivateMethod:
         """Stays."""
         return 1
 
-    def _inner(self, a: int) -> int:
-        return a
+    def _inner(self, a: int, b: int) -> str:
+        return str(a + b)
 
-
-
-class _Hidden:
-    """A private class that goes."""
 
 
 def hidden_user() -> int:
@@ -133,22 +129,32 @@ def hidden_user() -> int:
 
 
 class DocOnly:
-    """Old class description."""
+    """New class description, with more detail.
+
+    It now has a second paragraph.
+    """
 
     def run(self) -> int:
-        """Old method description."""
+        """New method description.
+
+        Returns:
+            One.
+        """
         return 1
 
 
 
 def body_only(a: int) -> int:
     """Only the body changes."""
-    return a
+    return a + 1
 
 
 
 class GainsNested:
     """A class that gains a nested class."""
+
+    class Inner:
+        """Gained."""
 
     def stays(self) -> int:
         """Stays."""
@@ -163,24 +169,28 @@ class AbstractGains(abc.ABC):
     def stays(self) -> int:
         """Stays."""
 
+    def gained(self) -> int:
+        """Gained."""
+        return 1
+
 
 
 class StaticGains:
     """A class whose static method gains an optional parameter."""
 
     @staticmethod
-    def make(a: int) -> int:
+    def make(a: int, b: int = 0) -> int:
         """Makes one."""
-        return a
+        return a + b
 
 
 
 class KwGains:
     """A class whose method gains a keyword-only parameter."""
 
-    def run(self, a: int) -> int:
+    def run(self, a: int, *, scale: int = 1) -> int:
         """Runs."""
-        return a
+        return a * scale
 
 
 
@@ -191,8 +201,13 @@ class GainsDunder:
         """Stays."""
         return 1
 
+    def __repr__(self) -> str:
+        """Gained."""
+        return "GainsDunder"
 
 
+
+@functools.lru_cache(maxsize=None)
 def cached_fn(a: int) -> int:
     """A function that gains a caching decorator."""
     return a
@@ -203,6 +218,7 @@ class GainsNtField(typing.NamedTuple):
     """A named tuple that gains a defaulted field."""
 
     x: int
+    y: int = 0
 
 
 
@@ -320,3 +336,16 @@ class StaticToInstance:
     def make(a: int) -> int:
         """Makes one."""
         return a
+
+
+
+GAINED23 = 7
+"""A constant that is new."""
+
+
+
+class NewProtocol(typing.Protocol):
+    """A protocol that is new."""
+
+    def run(self) -> int:
+        """Runs."""

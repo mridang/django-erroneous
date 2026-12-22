@@ -2,9 +2,6 @@
 
 
 
+from erroneous.spike.round23_reexp.impl import moved_fn
+
 __all__ = ["moved_fn"]
-
-
-def moved_fn(a: int) -> int:
-    """A function that moves behind a re-export."""
-    return a
