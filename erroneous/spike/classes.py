@@ -22,7 +22,7 @@ class ChildMulti(Base, OtherBase):
     """A base class is dropped."""
 
 
-class ChildAdd(Base):
+class ChildAdd(Base, OtherBase):
     """A base class is added."""
 
 
@@ -33,6 +33,10 @@ class ToFinal:
 @final
 class FromFinal:
     """Stops being final."""
+
+
+class BrandNew:
+    """New class."""
 
 
 class _PrivateClass:
@@ -112,6 +116,10 @@ class Holder:
     def sm_to_class(a: int) -> int:
         """Staticmethod that becomes a classmethod."""
         return a
+
+    def brand_new_method(self) -> int:
+        """New method."""
+        return 1
 
     def m_removed(self, a: int) -> int:
         """Method that is removed."""
