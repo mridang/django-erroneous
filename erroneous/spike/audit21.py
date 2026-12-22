@@ -8,54 +8,49 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 # ---- compatible changes -------------------------------------------------
 
 
-def c01_opt_kwonly(a: int) -> int:
+def c01_opt_kwonly(a: int, *, k: int = 0) -> int:
     """Gains an optional keyword-only parameter."""
     return a
 
 
 def c02_default_changed_str(a: str = "x") -> str:
-    """Docstring only changes."""
+    """A new docstring, longer."""
     return a
 
 
-def c03_return_list_to_sequence_param(items: List[int]) -> int:
+def c03_return_list_to_sequence_param(items: Sequence[int]) -> int:
     """Parameter widened from List to Sequence."""
     return len(items)
 
 
-def c04_new_default_middle(a: int, b: int, c: int = 0) -> int:
+def c04_new_default_middle(a: int, b: int = 1, c: int = 0) -> int:
     """Defaults added to a middle parameter."""
     return a
 
 
-def c05_return_narrow_any(a: int) -> Any:
+def c05_return_narrow_any(a: int) -> int:
     """Return narrowed from Any to int."""
     return a
 
 
-def c06_return_tuple_narrow(a: int) -> Optional[Tuple[int, int]]:
+def c06_return_tuple_narrow(a: int) -> Tuple[int, int]:
     """Return narrowed from Optional tuple to tuple."""
     return (a, a)
 
 
-def c07_param_widen_float(a: int) -> int:
+def c07_param_widen_float(a: float) -> int:
     """Parameter widened from int to float."""
     return int(a)
 
 
 def c08_callable_param_doc(cb: Callable[[int], int]) -> int:
-    """Doc only."""
+    """Doc only, now more words."""
     return cb(1)
 
 
-def c09_args_kwargs_added(a: int) -> int:
+def c09_args_kwargs_added(a: int, *args: int, **kwargs: int) -> int:
     """Gains both *args and **kwargs."""
     return a
-
-
-def c10_reorder_decl_first() -> int:
-    """Declared first."""
-    return 1
 
 
 def c11_reorder_decl_second() -> int:
@@ -63,7 +58,12 @@ def c11_reorder_decl_second() -> int:
     return 2
 
 
-def _c12_private_signature(a: int) -> int:
+def c10_reorder_decl_first() -> int:
+    """Declared first."""
+    return 1
+
+
+def _c12_private_signature(a: int, b: int) -> int:
     """Private function changes its signature."""
     return a
 
@@ -75,11 +75,18 @@ class C13Plain:
         """Stays."""
         return 1
 
+    attr: int = 0
+
+    @classmethod
+    def made(cls) -> int:
+        """New."""
+        return 1
+
 
 class C14Init:
     """Constructor gains optional parameters."""
 
-    def __init__(self, a: int) -> None:
+    def __init__(self, a: int, b: int = 0, *, c: int = 0) -> None:
         self.a = a
 
 
@@ -91,19 +98,23 @@ class C15Props:
         """Value."""
         return 1
 
+    @value.setter
+    def value(self, v: int) -> None:
+        pass
+
 
 class C16Methods:
     """Method gains a default and a doc."""
 
-    def go(self, a: int, b: int) -> int:
+    def go(self, a: int, b: int = 0) -> int:
         """Go."""
         return a
 
-    def narrow(self) -> Optional[int]:
+    def narrow(self) -> int:
         """Return narrowed."""
         return 1
 
-    def _hidden(self, a: int) -> int:
+    def _hidden(self) -> int:
         """Hidden helper changes."""
         return a
 
@@ -113,12 +124,15 @@ class C17Enum(enum.Enum):
 
     A = 1
     B = 2
+    C = 3
+    D = 4
 
 
 class C18Data:
     """Dataclass gains a defaulted field at the end."""
 
     a: int
+    b: int = 0
 
 
 C18Data = dataclass(C18Data)
@@ -131,32 +145,57 @@ class C19Abstract(abc.ABC):
     def one(self) -> int:
         """One."""
 
+    def two(self) -> int:
+        """Concrete."""
+        return 2
+
 
 class C20Base:
     """Base class gains a method."""
 
+    def extra(self) -> int:
+        """New."""
+        return 1
 
-class C21Child(C20Base):
+
+class C21Mixin:
+    """Mixin."""
+
+
+class C21Child(C20Base, C21Mixin):
     """Child gets a new base mixin."""
 
 
 C22_CONST: int = 1
-"""Constant with a docstring that changes."""
+"""Constant with a different docstring."""
 
-C23_LIST: List[int] = [1, 2]
+C23_LIST: List[int] = [1, 2, 3]
 """Constant list."""
 
 
 @dataclass
 class C24Frozen:
-    """Dataclass stays equal but docs change."""
+    """Dataclass docs changed."""
 
     a: int
 
 
-def c25_keyword_default_none(a: Optional[int] = None) -> int:
+def c25_keyword_default_none(a: Optional[int] = None, b: int = 0) -> int:
     """Default None stays."""
     return 1
+
+
+def c26_new_fn(a: int) -> int:
+    """New function."""
+    return a
+
+
+class C27New:
+    """New class."""
+
+    def go(self) -> int:
+        """Go."""
+        return 1
 
 
 # ---- incompatible changes -----------------------------------------------
