@@ -7,6 +7,9 @@ from typing import Any, Dict, List, Optional, Union
 STAYS22 = 1
 """A constant that stays."""
 
+ADDED22 = 4
+"""A new constant."""
+
 GONE_CONST22 = 2
 """A constant that goes."""
 
@@ -14,59 +17,64 @@ RETYPED_CONST22: int = 3
 """A constant whose annotation changes."""
 
 
-def nb_opt(a: int) -> int:
+def nb_opt(a: int, b: int = 0) -> int:
     """Gains an optional parameter."""
     return a
 
 
-def nb_kwonly(a: int) -> int:
+def nb_kwonly(a: int, *, key: int = 0) -> int:
     """Gains a keyword-only optional parameter."""
     return a
 
 
-def nb_args(a: int) -> int:
+def nb_args(a: int, *args: int) -> int:
     """Gains var-positional."""
     return a
 
 
-def nb_kwargs(a: int) -> int:
+def nb_kwargs(a: int, **kwargs: int) -> int:
     """Gains var-keyword."""
     return a
 
 
-def nb_req_to_opt(a: int, b: int) -> int:
+def nb_req_to_opt(a: int, b: int = 0) -> int:
     """A required parameter becomes optional."""
     return a + b
 
 
-def nb_widen(a: int) -> int:
+def nb_widen(a: Union[int, str]) -> int:
     """A parameter type is widened."""
     return a
 
 
-def nb_narrow_return(a: int) -> Optional[int]:
+def nb_narrow_return(a: int) -> int:
     """A return type is narrowed."""
     return a
 
 
 def nb_doc(a: int) -> int:
-    """Old description."""
+    """New description."""
     return a
 
 
 def nb_body(a: int) -> int:
     """Only the body changes."""
-    return a
+    return a + 1
 
 
-def nb_ann_added(a) -> int:
+def nb_ann_added(a: int) -> int:
     """An annotation is added."""
     return a
 
 
-def _nb_private_sig(a: int) -> int:
+def _nb_private_sig(a: int, b: int) -> int:
     """A private function changes its signature."""
     return a
+
+
+def nb_second() -> int:
+    """Second of two."""
+    return 2
 
 
 def nb_first() -> int:
@@ -74,9 +82,14 @@ def nb_first() -> int:
     return 1
 
 
-def nb_second() -> int:
-    """Second of two."""
-    return 2
+def nb_new(a: int) -> int:
+    """A new function."""
+    return a
+
+
+async def nb_new_async(a: int) -> int:
+    """A new async function."""
+    return a
 
 
 def br_removed() -> int:
@@ -150,39 +163,51 @@ class NbGainsMembers:
     stays: int = 1
     """Stays."""
 
+    added: int = 2
+    """Added."""
+
     def own(self) -> int:
         """Stays."""
         return 1
 
-    def opt(self, a: int) -> int:
+    def added_method(self) -> int:
+        """Added."""
+        return 1
+
+    @property
+    def added_prop(self) -> int:
+        """Added property."""
+        return 1
+
+    def opt(self, a: int, b: int = 0) -> int:
         """Gains an optional parameter."""
         return a
 
     def body(self) -> int:
         """Only the body changes."""
-        return 1
+        return 2
 
     def doc(self) -> int:
-        """Old description."""
+        """New description."""
         return 1
 
-    def _private(self, a: int) -> int:
+    def _private(self, a: int, b: int) -> int:
         """Private method."""
         return a
-
-    def first(self) -> int:
-        """First."""
-        return 1
 
     def second(self) -> int:
         """Second."""
         return 2
 
+    def first(self) -> int:
+        """First."""
+        return 1
+
 
 class NbInit:
     """A class whose constructor gains optional parameters."""
 
-    def __init__(self, a: int) -> None:
+    def __init__(self, a: int, b: int = 0) -> None:
         self.a = a
 
 
@@ -190,12 +215,12 @@ class NbStatic:
     """A class with static and class methods."""
 
     @staticmethod
-    def make(a: int) -> int:
+    def make(a: int, b: int = 0) -> int:
         """Gains an optional parameter."""
         return a
 
     @classmethod
-    def build(cls, a: int) -> int:
+    def build(cls, a: int, *, key: int = 0) -> int:
         """Gains a keyword-only optional parameter."""
         return a
 
@@ -205,6 +230,7 @@ class NbEnum(enum.Enum):
 
     A = 1
     B = 2
+    C = 3
 
 
 @dataclasses.dataclass
@@ -213,6 +239,7 @@ class NbData:
 
     x: int
     y: int = 0
+    z: int = 0
 
 
 class NbBase:
@@ -228,6 +255,18 @@ class NbChild(NbBase):
 
     def extra(self) -> int:
         """Extra."""
+        return 1
+
+    def more(self) -> int:
+        """More."""
+        return 1
+
+
+class NbNewClass:
+    """A new class."""
+
+    def run(self) -> int:
+        """Runs."""
         return 1
 
 
