@@ -20,89 +20,89 @@ class NbMovedClass:
 # ---- compatible changes -------------------------------------------------
 
 
-def nb_opt_param(a: int) -> int:
+def nb_opt_param(a: int, b: int = 0) -> int:
     """Gains an optional parameter."""
     return a
 
 
-def nb_kwonly_default(a: int) -> int:
+def nb_kwonly_default(a: int, *, b: int = 0) -> int:
     """Gains a keyword-only parameter with a default."""
     return a
 
 
-def nb_args(a: int) -> int:
+def nb_args(a: int, *args: int) -> int:
     """Gains *args."""
     return a
 
 
-def nb_kwargs(a: int) -> int:
+def nb_kwargs(a: int, **kwargs: int) -> int:
     """Gains **kwargs."""
     return a
 
 
-def nb_param_annotated(a, b):
+def nb_param_annotated(a: int, b: str):
     """Gets annotations on both parameters."""
     return a
 
 
-def nb_return_annotated(a: int):
+def nb_return_annotated(a: int) -> int:
     """Gets a return annotation."""
     return a
 
 
-def nb_return_narrow_union(a: int) -> Union[int, str]:
+def nb_return_narrow_union(a: int) -> int:
     """Return narrowed to one member of the union."""
     return a
 
 
-def nb_return_narrow_optional(a: int) -> Optional[int]:
+def nb_return_narrow_optional(a: int) -> int:
     """Return narrowed from Optional to the plain type."""
     return a
 
 
-def nb_return_to_subclass(a: int) -> int:
+def nb_return_to_subclass(a: int) -> bool:
     """Return narrowed from int to bool."""
     return a
 
 
-def nb_param_widen_union(a: int) -> int:
+def nb_param_widen_union(a: Union[int, str]) -> int:
     """Parameter widened to a union."""
     return a
 
 
-def nb_param_widen_optional(a: int) -> int:
+def nb_param_widen_optional(a: Optional[int]) -> int:
     """Parameter widened to Optional."""
     return a
 
 
-def nb_param_widen_any(a: int) -> int:
+def nb_param_widen_any(a: Any) -> int:
     """Parameter widened to Any."""
     return a
 
 
-def nb_default_added(a: int, b: int) -> int:
+def nb_default_added(a: int, b: int = 1) -> int:
     """Gains a default."""
     return a
 
 
-def nb_posonly_relaxed(a: int, /, b: int) -> int:
+def nb_posonly_relaxed(a: int, b: int) -> int:
     """Positional-only relaxed."""
     return a
 
 
-def nb_kwonly_relaxed(a: int, *, b: int) -> int:
+def nb_kwonly_relaxed(a: int, b: int) -> int:
     """Keyword-only relaxed."""
     return a
 
 
 def nb_docs(a: int) -> int:
-    """Old docs."""
+    """New docs, reworded and longer."""
     return a
 
 
 def nb_body(a: int) -> int:
     """Body changes only."""
-    return a
+    return a + 1
 
 
 def nb_order_first(a: int) -> int:
