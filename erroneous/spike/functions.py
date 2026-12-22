@@ -109,7 +109,7 @@ def decorator_removed(a: int) -> int:
     return a
 
 
-def to_private(a: int) -> int:
+def _to_private(a: int) -> int:
     """Renamed to a private name."""
     return a
 
@@ -151,6 +151,11 @@ def p_ann_added(a) -> int:
 
 def p_default_added(a: int, b: int) -> int:
     """A default is added."""
+    return a
+
+
+def moved_fn(a: int) -> int:
+    """Moved here."""
     return a
 
 

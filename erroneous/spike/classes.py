@@ -14,11 +14,11 @@ class RemovedClass:
     """Removed in the removals PR."""
 
 
-class ChildBase(Base):
+class ChildBase(OtherBase):
     """The base class changes."""
 
 
-class ChildMulti(Base, OtherBase):
+class ChildMulti(Base):
     """A base class is dropped."""
 
 
@@ -26,6 +26,7 @@ class ChildAdd(Base):
     """A base class is added."""
 
 
+@final
 class ToFinal:
     """Becomes final."""
 
@@ -46,7 +47,7 @@ class Holder:
     """Class attribute that is removed."""
     class_type: int = 1
     """Class attribute whose annotation changes."""
-    class_value: int = 1
+    class_value: int = 2
     """Class attribute whose value changes."""
     class_added_later: int = 1
     """Stays."""
@@ -74,11 +75,6 @@ class Holder:
         """Property that loses its setter."""
         return 1
 
-    @prop_writable.setter
-    def prop_writable(self, value: int) -> None:
-        pass
-
-    @property
     def prop_to_method(self) -> int:
         """Property that becomes a method."""
         return 1
@@ -88,13 +84,12 @@ class Holder:
         """Classmethod that is removed."""
         return a
 
-    @classmethod
-    def cm_to_static(cls, a: int) -> int:
+    @staticmethod
+    def cm_to_static(a: int) -> int:
         """Classmethod that becomes static."""
         return a
 
-    @classmethod
-    def cm_to_instance(cls, a: int) -> int:
+    def cm_to_instance(self, a: int) -> int:
         """Classmethod that becomes an instance method."""
         return a
 
@@ -103,13 +98,12 @@ class Holder:
         """Staticmethod that is removed."""
         return a
 
-    @staticmethod
-    def sm_to_instance(a: int) -> int:
+    def sm_to_instance(self, a: int) -> int:
         """Staticmethod that becomes an instance method."""
         return a
 
-    @staticmethod
-    def sm_to_class(a: int) -> int:
+    @classmethod
+    def sm_to_class(cls, a: int) -> int:
         """Staticmethod that becomes a classmethod."""
         return a
 
@@ -125,14 +119,17 @@ class Holder:
         """Method whose return type changes."""
         return a
 
-    def m_to_static(self, a: int) -> int:
+    @staticmethod
+    def m_to_static(a: int) -> int:
         """Instance method that becomes static."""
         return a
 
-    def m_to_class(self, a: int) -> int:
+    @classmethod
+    def m_to_class(cls, a: int) -> int:
         """Instance method that becomes a classmethod."""
         return a
 
+    @property
     def m_to_property(self) -> int:
         """Method that becomes a property."""
         return 1
