@@ -2,6 +2,6 @@
 
 
 
-from erroneous.spike.round23_reexp2.impl import dropped_fn, kept_fn
+from erroneous.spike.round23_reexp2.impl import kept_fn
 
-__all__ = ["kept_fn", "dropped_fn"]
+__all__ = ["kept_fn"]

@@ -276,6 +276,7 @@ class InitKwonly:
 class MethodToProperty:
     """A class whose method becomes a property."""
 
+    @property
     def size(self) -> int:
         """The size."""
         return 1
@@ -286,14 +287,14 @@ class MethodToProperty:
 class FieldSwap:
     """A dataclass whose fields swap places."""
 
-    a: int
     b: str
+    a: int
 
 
 
-def retyped_return(a: int) -> int:
+def retyped_return(a: int) -> str:
     """The return annotation changes."""
-    return a
+    return str(a)
 
 
 
@@ -302,12 +303,8 @@ def gone_alias_new(a: int) -> int:
     return a
 
 
-gone_alias_old = gone_alias_new
-"""Alias that goes."""
 
-
-
-def becomes_async(a: int) -> int:
+async def becomes_async(a: int) -> int:
     """A function that becomes a coroutine."""
     return a
 
@@ -316,7 +313,6 @@ def becomes_async(a: int) -> int:
 class StaticToInstance:
     """A class whose static method becomes an instance method."""
 
-    @staticmethod
-    def make(a: int) -> int:
+    def make(self, a: int) -> int:
         """Makes one."""
         return a
