@@ -210,37 +210,37 @@ NB_CONST = 1
 # ---- fresh incompatible changes -----------------------------------------
 
 
-def br_union_narrow(a: Union[int, str]) -> int:
+def br_union_narrow(a: int) -> int:
     """Parameter narrowed from a union."""
     return 1
 
 
-def br_optional_param(a: Optional[int]) -> int:
+def br_optional_param(a: int) -> int:
     """Parameter loses Optional."""
     return 1
 
 
-def br_return_optional(a: int) -> int:
+def br_return_optional(a: int) -> Optional[int]:
     """Return widened to Optional."""
     return a
 
 
-def br_return_widen_union(a: int) -> int:
+def br_return_widen_union(a: int) -> Union[int, str]:
     """Return widened to a union."""
     return a
 
 
-def br_swap_same_type(a: int, b: int) -> int:
+def br_swap_same_type(b: int, a: int) -> int:
     """Two parameters of the same type swap places."""
     return a
 
 
-def br_kwonly_required(a: int, *, b: int = 1) -> int:
+def br_kwonly_required(a: int, *, b: int) -> int:
     """A keyword-only parameter loses its default."""
     return a
 
 
-def br_kwonly_added(a: int) -> int:
+def br_kwonly_added(a: int, *, key: int) -> int:
     """A required keyword-only parameter is added."""
     return a
 
@@ -250,42 +250,38 @@ def br_posonly_param(a: int, /, b: int) -> int:
     return a
 
 
-def br_args_type(*args: int) -> int:
+def br_args_type(*args: str) -> int:
     """The type of *args changes."""
     return 1
 
 
-def br_kwargs_type(**kwargs: int) -> int:
+def br_kwargs_type(**kwargs: str) -> int:
     """The type of **kwargs changes."""
     return 1
 
 
-def br_default_none(a: Optional[int] = None) -> int:
+def br_default_none(a: Optional[int] = 5) -> int:
     """A default of None becomes a number."""
     return 1
 
 
-def br_generic_return(a: int) -> List[int]:
+def br_generic_return(a: int) -> Dict[int, int]:
     """Return type changes between containers."""
     return [a]
 
 
-def br_dict_return(a: int) -> Dict[str, int]:
+def br_dict_return(a: int) -> Dict[int, int]:
     """Return type changes the key type."""
     return {}
 
 
-def br_tuple_return(a: int) -> Tuple[int, int]:
+def br_tuple_return(a: int) -> Tuple[int, int, int]:
     """Return tuple gains an element."""
     return (a, a)
 
 
 class BrBase:
     """Base with a method that subclasses inherit."""
-
-    def inherited(self) -> int:
-        """Removed from the base."""
-        return 1
 
     def kept(self) -> int:
         """Stays."""
@@ -299,7 +295,7 @@ class BrChild(BrBase):
 class BrEnum(enum.Enum):
     """Enum whose member is renamed."""
 
-    OLD_NAME = 1
+    NEW_NAME = 1
     OTHER = 2
 
 
@@ -307,13 +303,13 @@ class BrIntEnum(enum.IntEnum):
     """Enum whose value changes."""
 
     LOW = 1
-    HIGH = 2
+    HIGH = 20
 
 
 class BrInit:
     """Constructor parameters are reordered."""
 
-    def __init__(self, a: int, b: str) -> None:
+    def __init__(self, b: str, a: int) -> None:
         self.a = a
 
 
@@ -328,12 +324,17 @@ class BrAbc(abc.ABC):
     def one(self) -> int:
         """Existing abstract method."""
 
+    @property
+    @abc.abstractmethod
+    def two(self) -> int:
+        """New abstract property."""
+
 
 class BrProp:
     """Property type changes."""
 
     @property
-    def value(self) -> int:
+    def value(self) -> str:
         """Becomes str."""
         return 1
 
@@ -346,7 +347,7 @@ class BrStatic:
     """Static method gets a new required parameter."""
 
     @staticmethod
-    def make(a: int) -> int:
+    def make(a: int, b: int) -> int:
         """Gains a required parameter."""
         return a
 
@@ -355,7 +356,7 @@ class BrClsParam:
     """Classmethod loses a parameter."""
 
     @classmethod
-    def build(cls, a: int, b: int) -> int:
+    def build(cls, a: int) -> int:
         """Loses b."""
         return a
 
@@ -366,10 +367,6 @@ class BrNested:
     class Deep:
         """Nested class whose method is removed."""
 
-        def go(self) -> int:
-            """Removed."""
-            return 1
-
         def stay(self) -> int:
             """Stays."""
             return 1
@@ -378,23 +375,23 @@ class BrNested:
 class BrTyped(TypedDict):
     """Typed dict key type changes."""
 
-    key: int
+    key: str
 
 
 class BrNamedTuple(NamedTuple):
     """Named tuple field type changes."""
 
     a: int
-    b: int
+    b: str
 
 
-BR_CONST: int = 1
+BR_CONST: str = "1"
 """Constant annotation changes."""
 
-BR_TUPLE = (1, 2, 3)
+BR_TUPLE = (1, 2, 3, 4)
 """Tuple gains an element."""
 
-BR_DICT: Dict[str, int] = {"a": 1}
+BR_DICT: Dict[str, str] = {"a": "1"}
 """Dict constant annotation changes."""
 
 
@@ -403,14 +400,14 @@ class BrDataclass:
     """Dataclass whose field becomes required."""
 
     a: int
-    b: int = 0
+    b: int
 
 
 @dataclass
 class BrDataType:
     """Dataclass field type changes."""
 
-    a: int
+    a: str
 
 
 def br_removed_with_alias(a: int) -> int:
@@ -418,7 +415,7 @@ def br_removed_with_alias(a: int) -> int:
     return a
 
 
-def br_to_private_mixed(a: int) -> int:
+def _br_to_private_mixed(a: int) -> int:
     """Renamed to a private name."""
     return a
 
@@ -426,13 +423,13 @@ def br_to_private_mixed(a: int) -> int:
 class BrCallable:
     """Callable gains a required parameter."""
 
-    def __call__(self, a: int) -> int:
+    def __call__(self, a: int, b: int) -> int:
         return a
 
 
 class BrAsyncM:
     """Async method becomes sync."""
 
-    async def go(self) -> int:
+    def go(self) -> int:
         """Async."""
         return 1
