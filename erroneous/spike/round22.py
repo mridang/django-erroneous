@@ -7,10 +7,8 @@ from typing import Any, Dict, List, Optional, Union
 STAYS22 = 1
 """A constant that stays."""
 
-GONE_CONST22 = 2
-"""A constant that goes."""
 
-RETYPED_CONST22: int = 3
+RETYPED_CONST22: str = 'x'
 """A constant whose annotation changes."""
 
 
@@ -79,67 +77,62 @@ def nb_second() -> int:
     return 2
 
 
-def br_removed() -> int:
-    """A function that is removed."""
-    return 1
-
-
-def br_rename(old: int) -> int:
+def br_rename(new: int) -> int:
     """A parameter is renamed."""
-    return old
+    return new
 
 
-def br_add_required(a: int) -> int:
+def br_add_required(a: int, b: int) -> int:
     """A required parameter is added."""
     return a
 
 
-def br_drop(a: int, b: int) -> int:
+def br_drop(a: int) -> int:
     """A parameter is dropped."""
-    return a + b
+    return a
 
 
-def br_default_removed(a: int, b: int = 1) -> int:
+def br_default_removed(a: int, b: int) -> int:
     """A default is removed."""
     return a + b
 
 
-def br_default_changed(a: int, b: int = 1) -> int:
+def br_default_changed(a: int, b: int = 2) -> int:
     """A default is changed."""
     return a + b
 
 
-def br_to_kwonly(a: int, b: int) -> int:
+def br_to_kwonly(a: int, *, b: int) -> int:
     """A parameter becomes keyword-only."""
     return a + b
 
 
-def br_to_posonly(a: int, b: int) -> int:
+def br_to_posonly(a: int, b: int, /) -> int:
     """A parameter becomes positional-only."""
     return a + b
 
 
-def br_return_type(a: int) -> int:
+def br_return_type(a: int) -> str:
     """The return type changes."""
-    return a
+    return str(a)
 
 
-def br_args_removed(a: int, *args: int) -> int:
+def br_args_removed(a: int) -> int:
     """Var-positional is removed."""
     return a
 
 
-def br_kwargs_removed(a: int, **kwargs: int) -> int:
+def br_kwargs_removed(a: int) -> int:
     """Var-keyword is removed."""
     return a
 
 
-def br_moved(a: int, b: str) -> int:
+def br_moved(b: str, a: int) -> int:
     """Two parameters swap."""
     return a
 
 
-def br_private_now(a: int) -> int:
+def _br_private_now(a: int) -> int:
     """A function that becomes private."""
     return a
 
@@ -237,51 +230,39 @@ class BrMembers:
     kept: int = 1
     """Kept."""
 
-    gone_attr: int = 1
-    """Removed."""
-
-    retyped: int = 1
+    retyped: str = "x"
     """Annotation changes."""
 
-    valued: int = 1
+    valued: int = 2
     """Value changes."""
 
-    def gone(self) -> int:
-        """Removed."""
-        return 1
-
-    def add_required(self, a: int) -> int:
+    def add_required(self, a: int, b: int) -> int:
         """Gains a required parameter."""
         return a
 
-    def drop(self, a: int, b: int) -> int:
+    def drop(self, a: int) -> int:
         """Loses a parameter."""
-        return a + b
+        return a
 
-    def rename(self, old: int) -> int:
+    def rename(self, new: int) -> int:
         """Renames a parameter."""
-        return old
+        return new
 
     @staticmethod
-    def static_drop(a: int, b: int) -> int:
+    def static_drop(a: int) -> int:
         """Loses a parameter."""
-        return a + b
-
-    @classmethod
-    def cls_required(cls, a: int) -> int:
-        """Gains a required parameter."""
         return a
 
-    @property
-    def prop(self) -> int:
-        """A property that is removed."""
-        return 1
+    @classmethod
+    def cls_required(cls, a: int, b: int) -> int:
+        """Gains a required parameter."""
+        return a
 
 
 class BrInit:
     """A class whose constructor gains a required parameter."""
 
-    def __init__(self, a: int) -> None:
+    def __init__(self, a: int, b: int) -> None:
         self.a = a
 
 
@@ -289,7 +270,6 @@ class BrEnum(enum.Enum):
     """An enum that loses a member."""
 
     A = 1
-    B = 2
 
 
 @dataclasses.dataclass
@@ -297,7 +277,6 @@ class BrData:
     """A dataclass that loses a field."""
 
     x: int
-    y: int = 0
 
 
 class BrBaseA:
@@ -316,7 +295,7 @@ class BrBaseB:
         return 1
 
 
-class BrChild(BrBaseA, BrBaseB):
+class BrChild(BrBaseA):
     """A class that loses a base."""
 
     def own(self) -> int:
@@ -324,23 +303,12 @@ class BrChild(BrBaseA, BrBaseB):
         return 1
 
 
-class BrGone:
-    """A class that is removed."""
-
-    def run(self) -> int:
-        """Runs."""
-        return 1
-
-
 class BrNested:
     """A class that loses a nested class."""
 
-    class Inner:
-        """Nested class."""
-
-        def run(self) -> int:
-            """Runs."""
-            return 1
+    def keep(self) -> int:
+        """Kept."""
+        return 1
 
 
 class BrAbstract(abc.ABC):
@@ -349,3 +317,7 @@ class BrAbstract(abc.ABC):
     @abc.abstractmethod
     def one(self) -> int:
         """One."""
+
+    @abc.abstractmethod
+    def two(self) -> int:
+        """Two."""
