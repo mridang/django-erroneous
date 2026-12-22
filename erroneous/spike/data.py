@@ -10,8 +10,7 @@ class Point:
 
     x: int
     y: int = 0
-    removed_field: int = 0
-    type_field: int = 0
+    type_field: str = 0
     default_field: int = 0
     order_a: int = 0
     order_b: int = 0
@@ -38,19 +37,11 @@ class Frozen:
     x: int
 
 
-@dataclass
-class RemovedData:
-    """Removed in the removals PR."""
-
-    x: int
-
-
 class Color(enum.Enum):
     """An enum whose members change."""
 
     RED = 1
     GREEN = 2
-    BLUE = 3
     CYAN = 4
     MAGENTA = 5
     YELLOW = 6
@@ -85,10 +76,7 @@ class RemovedEnum(enum.Enum):
 MAX_RETRIES = 3
 """Constant whose value changes."""
 
-REMOVED_CONST = 1
-"""Constant that is removed."""
-
-NAME: str = "erroneous"
+NAME: int = "erroneous"
 """Constant whose annotation changes."""
 
 TIMEOUT: Final = 1.5
