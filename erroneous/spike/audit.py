@@ -94,17 +94,17 @@ def nb_body(a: int) -> int:
     return a
 
 
-def nb_order_first(a: int) -> int:
-    """Declared first, moves below the next one."""
-    return a
-
-
 def nb_order_second(a: int) -> int:
     """Declared second, moves above the previous one."""
     return a
 
 
-def _nb_private_old(a: int) -> int:
+def nb_order_first(a: int) -> int:
+    """Declared first, moves below the next one."""
+    return a
+
+
+def _nb_private_new(a: int) -> int:
     """Private function that is renamed."""
     return a
 
@@ -117,31 +117,31 @@ def _nb_unused_abstract() -> None:
 class NbHolder:
     """Holder of compatible changes."""
 
-    attr_unannotated = 1
+    attr_unannotated: int = 1
     """Gets an annotation."""
 
-    def __init__(self, a: int) -> None:
+    def __init__(self, a: int, b: int = 0) -> None:
         self.a = a
 
-    def m_default(self, a: int) -> int:
+    def m_default(self, a: int, b: int = 0) -> int:
         """Gains a defaulted parameter."""
         return a
 
-    def m_widen(self, a: int) -> int:
+    def m_widen(self, a: Union[int, str]) -> int:
         """Parameter widened."""
         return a
 
     @property
     def prop_stays(self) -> int:
         """Property whose body changes."""
-        return 1
+        return 2
 
     @classmethod
-    def cm_default(cls, a: int) -> int:
+    def cm_default(cls, a: int, b: int = 0) -> int:
         """Classmethod gains a defaulted parameter."""
         return a
 
-    def _private_m(self, a: int) -> int:
+    def _private_renamed(self, a: int) -> int:
         """Private method that is renamed."""
         return a
 
@@ -157,17 +157,26 @@ class NbOrdered:
 class NbFinalLater:
     """Gets a new public member and loses nothing."""
 
+    def added(self) -> int:
+        """A new method."""
+        return 1
 
-class NbBaseAdd(Exception):
+    @staticmethod
+    def added_static() -> int:
+        """A new static method."""
+        return 1
+
+
+class NbBaseAdd(ValueError):
     """Gains an extra base class."""
 
 
 class NbAbstract(abc.ABC):
     """Abstract class whose abstract method gets a default body."""
 
-    @abc.abstractmethod
     def run(self) -> int:
         """Abstract method that becomes concrete."""
+        return 1
 
 
 @dataclass
@@ -175,9 +184,10 @@ class NbData:
     """Dataclass that gains an optional field."""
 
     a: int
+    b: int = 0
 
 
-@dataclass(frozen=True)
+@dataclass
 class NbFrozen:
     """Dataclass that stops being frozen."""
 
@@ -189,22 +199,41 @@ class NbEnum(enum.Enum):
 
     A = 1
     B = 2
+    C = 3
 
 
 class NbTuple(NamedTuple):
     """Named tuple that gains a defaulted field."""
 
     a: int
+    b: int = 0
 
 
 class NbTyped(TypedDict, total=False):
     """Non-total typed dict that gains an optional key."""
 
     one: int
+    two: int
 
+
+NB_NEW_CONST = 2
+"""A new constant."""
 
 NB_CONST = 1
 """Constant that stays."""
+
+
+def nb_new_fn(a: int) -> int:
+    """A new function."""
+    return a
+
+
+class NbNewClass:
+    """A new class."""
+
+    def go(self) -> int:
+        """New."""
+        return 1
 
 
 # ---- fresh incompatible changes -----------------------------------------
