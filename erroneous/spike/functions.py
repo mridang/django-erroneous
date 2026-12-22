@@ -114,48 +114,53 @@ def to_private(a: int) -> int:
     return a
 
 
-def p_posonly_free(a: int, /, b: int) -> int:
+def p_posonly_free(a: int, b: int) -> int:
     """Positional-only is relaxed."""
     return a
 
 
-def p_kwonly_free(a: int, *, b: int) -> int:
+def p_kwonly_free(a: int, b: int) -> int:
     """Keyword-only is relaxed."""
     return a
 
 
-def p_add_optional(a: int) -> int:
+def p_add_optional(a: int, b: int = 0) -> int:
     """An optional parameter is added."""
     return a
 
 
-def p_add_kwonly(a: int) -> int:
+def p_add_kwonly(a: int, *, b: int = 0) -> int:
     """A keyword-only parameter with a default is added."""
     return a
 
 
-def p_add_args(a: int) -> int:
+def p_add_args(a: int, *args: int) -> int:
     """A var-positional parameter is added."""
     return a
 
 
-def p_add_kwargs(a: int) -> int:
+def p_add_kwargs(a: int, **kwargs: int) -> int:
     """A var-keyword parameter is added."""
     return a
 
 
-def p_ann_added(a) -> int:
+def p_ann_added(a: int) -> int:
     """An annotation is added to a parameter."""
     return a
 
 
-def p_default_added(a: int, b: int) -> int:
+def p_default_added(a: int, b: int = 1) -> int:
     """A default is added."""
     return a
 
 
+def brand_new(a: int) -> int:
+    """New function."""
+    return a
+
+
 def doc_only(a: int) -> int:
-    """Old docstring."""
+    """New docstring."""
     return a
 
 

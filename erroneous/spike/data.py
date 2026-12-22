@@ -22,6 +22,7 @@ class Extra:
     """A dataclass that gains fields."""
 
     x: int
+    y: int = 0
 
 
 @dataclass
@@ -74,6 +75,7 @@ class Grow(enum.Enum):
     """An enum that gains a member."""
 
     ONE = 1
+    TWO = 2
 
 
 class RemovedEnum(enum.Enum):
